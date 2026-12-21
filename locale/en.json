@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "File sharing",
+    "description": "Adds Share to the more menu on file cards. Puts one local file on the clipboard (CF_HDROP) so you can choose a chat and paste it yourself in WeChat, Feishu or DingTalk; nothing is uploaded or sent automatically. 0.1.6: an already-visible WeChat window is only foregrounded. If WeChat is hidden/minimized, its unique visible notification-area tray icon is clicked once; if the icon is in the hidden-icons overflow, the verified hidden-icons expand button is clicked first, then the unique Weixin entry in the overflow toolbar. WeChat itself restores its logged-in main window, which is confirmed to stay visible. Missing/ambiguous icons or restore failure fall back to asking you to open WeChat from the tray or taskbar. Hidden Feishu uses its own file-open entry; DingTalk keeps its verified restore behavior."
+  }
+}

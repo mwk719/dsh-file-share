@@ -1,0 +1,36 @@
+{
+  "name": "dsh-file-share",
+  "version": "0.1.6",
+  "private": true,
+  "description": "在文件卡片的更多菜单中添加「分享」：把本地文件放入系统剪贴板（CF_HDROP），并安全恢复微信、飞书或钉钉主窗，由用户手动选择联系人并发送。",
+  "type": "module",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Dependencies and local build/test artifacts
+node_modules/
+coverage/
+dist/
+*.tsbuildinfo
+
+# Local research, IDE and OS noise
+_share-research/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs, backups and temporary files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.bak
+*.bak-*
+*.lnk
+
+# Local secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
