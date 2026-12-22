@@ -1,7 +1,7 @@
-# dsh-file-share 0.1.6 - reveal a tray-hidden WeChat via its REAL notification-area icon.
-# Path A: the visible notification-area ToolbarWindow32 already contains exactly one 微信 button -> click it once.
+﻿# dsh-file-share 0.1.7 - reveal a tray-hidden WeChat via its REAL notification-area icon.
+# Path A: the visible notification-area ToolbarWindow32 already contains exactly one WeChat button -> click it once.
 # Path B (icon moved into the hidden-icons overflow): click the one visible TrayNotifyWnd expand Button once,
-#         wait for NotifyIconOverflowWindow to become visible, find exactly one 微信 in its ToolbarWindow32,
+#         wait for NotifyIconOverflowWindow to become visible, find exactly one WeChat in its ToolbarWindow32,
 #         validate rect + hit-test + actual cursor position, click it once, then close our leftover overflow flyout.
 # Every click is a single SendInput left down/up at a script-computed point after PID/owner/hit-test/GetCursorPos gates.
 # No keyboard, no right click, no raw ShowWindow, no clicking any other icon; any failure -> JSON ok:false without that click.
@@ -59,7 +59,7 @@ public static class DshTrayWeChat {
    for(int i=0;i<count;i++){
     IntPtr res;if(SendMessageTimeout(tb,0x0417,(IntPtr)i,mem,2,1500,out res)==IntPtr.Zero)continue;byte[] raw=new byte[32];UIntPtr rd;if(!ReadProcessMemory(p,mem,raw,(UIntPtr)32,out rd))continue;int id=BitConverter.ToInt32(raw,4);byte state=raw[8];IntPtr istr=new IntPtr(BitConverter.ToInt64(raw,24));string text=ReadWide(p,istr,512);
     if(text.Length==0){byte[] z=new byte[512];UIntPtr wr;WriteProcessMemory(p,mem,z,(UIntPtr)512,out wr);IntPtr tx;if(SendMessageTimeout(tb,0x044B,(IntPtr)id,mem,2,1500,out tx)!=IntPtr.Zero&&tx!=IntPtr.Zero)text=ReadWide(p,mem,512);}
-    text=text.Trim();if(!(text=="微信"||text=="Weixin"||text=="WeChat"))continue;if((state&0x08)!=0)continue; // TBSTATE_HIDDEN excluded
+    text=text.Trim();if(!(text=="\u5FAE\u4FE1"||text=="Weixin"||text=="WeChat"))continue;if((state&0x08)!=0)continue; // TBSTATE_HIDDEN excluded
     Match m=new Match();m.Tb=tb;m.Pid=pid;m.Index=i;m.Id=id;m.State=state;m.Text=text;m.Rect=new RECT();
     byte[] zero=new byte[16];UIntPtr wr2;WriteProcessMemory(p,mem,zero,(UIntPtr)16,out wr2);IntPtr gr;bool sent=SendMessageTimeout(tb,0x041D,(IntPtr)i,mem,2,1500,out gr)!=IntPtr.Zero&&gr!=IntPtr.Zero;byte[] rb=new byte[16];if(sent&&ReadProcessMemory(p,mem,rb,(UIntPtr)16,out rd)){RECT rc=new RECT{L=BitConverter.ToInt32(rb,0),T=BitConverter.ToInt32(rb,4),R=BitConverter.ToInt32(rb,8),B=BitConverter.ToInt32(rb,12)};POINT origin=new POINT{X=0,Y=0};ClientToScreen(tb,ref origin);m.Rect=new RECT{L=origin.X+rc.L,T=origin.Y+rc.T,R=origin.X+rc.R,B=origin.Y+rc.B};}
     matches.Add(m);
