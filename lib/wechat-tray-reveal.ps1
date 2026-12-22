@@ -1,4 +1,4 @@
-﻿# dsh-file-share 0.1.7 - reveal a tray-hidden WeChat via its REAL notification-area icon.
+﻿# dsh-file-share 0.1.8 - reveal a tray-hidden WeChat via its REAL notification-area icon.
 # Path A: the visible notification-area ToolbarWindow32 already contains exactly one WeChat button -> click it once.
 # Path B (icon moved into the hidden-icons overflow): click the one visible TrayNotifyWnd expand Button once,
 #         wait for NotifyIconOverflowWindow to become visible, find exactly one WeChat in its ToolbarWindow32,

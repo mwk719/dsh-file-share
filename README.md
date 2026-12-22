@@ -4,9 +4,19 @@
 
 - 不上传文件，不调用外部网络服务，不读取聊天内容。
 - 不自动选择联系人、不自动输入、不自动发送消息。
-- 仅支持 Windows 桌面版 DSH，版本 **0.1.7**，MIT License。
+- 仅支持 Windows 桌面版 DSH，版本 **0.1.8**，MIT License。
 
 仓库地址：<https://github.com/mwk719/dsh-file-share>
+
+## 使用说明
+
+**目前支持：微信、飞书、钉钉。**
+
+1. 在 DSH 的文件卡片上**右键**（或点「…」更多菜单），选择 **「分享」**（英文界面 **Share**）。
+2. 在弹出的分享面板中选择要分享到的应用：**微信**、**飞书** 或 **钉钉**。插件会把该文件复制到 Windows 剪贴板，并置前或唤出所选应用的主窗口。
+3. 在打开的应用里自己选择联系人或群，按 `Ctrl+V` 粘贴文件，然后手动点击发送。
+
+只把本地文件复制到剪贴板，不上传、不读取聊天、不自动发送。若应用未能自动打开，请从系统托盘或任务栏手动打开后重试；此时文件已在剪贴板中，可直接粘贴。
 
 ## 安装
 
@@ -33,7 +43,7 @@ plugin_manager install_bundle target=github:mwk719/dsh-file-share
 ```powershell
 # 健康探针（端口以当前 DSH Desktop 实际监听为准）
 Invoke-RestMethod http://127.0.0.1:<port>/api/dsh-file-share/health
-# 期望：{ ok: true, revision: "0.1.7-bom-fix", nativeRevision: "0.1.7-bom-fix" }
+# 期望：{ ok: true, revision: "0.1.8-usage-intro", nativeRevision: "0.1.8-usage-intro" }
 ```
 
 在 DSH 的文件卡片上打开更多菜单（右键或「…」），应看到新增的 **「分享」** / **Share**；点击后出现包含微信、飞书、钉钉的分享面板。若没有出现，先刷新页面；确认 Host 已载入新插件。
@@ -65,14 +75,7 @@ plugin_manager remove_bundle target=dsh-file-share
 
 或在设置页的插件列表中移除。卸载后文件卡片菜单不再出现「分享 / Share」。
 
-## 使用
-
-1. 在 DSH 会话的文件卡片上打开更多菜单，点击 **分享 / Share**。
-2. 在面板中选择 **微信 / 飞书 / 钉钉**。插件会把该文件作为文件引用写入 Windows 剪贴板（`CF_HDROP`），然后恢复/打开所选客户端。
-3. 在客户端里自己选择联系人或群，按 `Ctrl+V` 粘贴文件，再手动点击发送。
-4. 随时可以取消：插件不会替你选择收件人或发送任何内容。
-
-### 主窗口如何被打开
+## 应用窗口如何被打开
 
 DSH 插件不直接粘贴或发送消息，只负责让客户端的主窗口以正常、可交互的状态出现：
 
