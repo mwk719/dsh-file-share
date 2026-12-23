@@ -22,23 +22,41 @@
 
 需要已安装并能正常使用 **DSH 桌面版**（Windows 10/11 x64）、Windows PowerShell 5.1，以及至少一个受支持的客户端（微信 / 飞书 / 钉钉）。插件本身没有需要联网安装的依赖，也不需要构建步骤。
 
-### 方式一：DSH 设置页
+### 方式一：npm 包（推荐）
 
-打开 **设置 → 插件 → 添加插件**，输入 Git 仓库地址：
+本插件的 npm 包名是 **`dsh-file-share`**（unscoped，与 bundle / 模块 id 一致）。
+
+在 DSH 打开 **设置 → 插件 → 添加插件**，输入包名：
+
+```text
+dsh-file-share
+```
+
+或者使用 `plugin_manager` 工具从 npm 注册表安装：
+
+```text
+plugin_manager install_bundle target=dsh-file-share
+```
+
+确认安装后等待 Host 重载；如页面仍显示旧的插件，请刷新 DSH 页面（F5 / Ctrl+R）。如果 npm 上尚未同步到当前版本，可先使用下方的 GitHub 方式安装最新 `main`。
+
+### 方式二：GitHub 仓库（最新 `main`）
+
+在 **设置 → 插件 → 添加插件** 中输入 Git 仓库地址：
 
 ```text
 github:mwk719/dsh-file-share
 ```
 
-确认安装后等待 Host 重载；如页面仍显示旧的插件，请刷新 DSH 页面（F5 / Ctrl+R）。
-
-### 方式二：`plugin_manager` 工具
+或者使用 `plugin_manager` 工具：
 
 ```text
 plugin_manager install_bundle target=github:mwk719/dsh-file-share
 ```
 
-`github:` 是 pnpm/Git 安装简写，等价于从 `https://github.com/mwk719/dsh-file-share.git` 安装。也可以在 `target` 后追加 `#<commit>` 固定到某个提交。安装完成后，用下面两项确认载入的是正确版本：
+`github:` 是 pnpm/Git 安装简写，等价于从 `https://github.com/mwk719/dsh-file-share.git` 安装。也可以在 `target` 后追加 `#<commit>` 固定到某个提交。
+
+安装完成后，用下面的健康探针确认载入的是正确版本：
 
 ```powershell
 # 健康探针（端口以当前 DSH Desktop 实际监听为准）
@@ -58,14 +76,17 @@ plugin_manager install_bundle target=link:<本机仓库绝对路径>
 
 ## 更新与卸载
 
-通过 Git 仓库安装的第三方插件不会自动覆盖更新。要升级到本仓库最新 `main`，先卸载旧包、再重新从 GitHub 安装：
+第三方插件不会自动覆盖更新。升级时先卸载旧包，再按上面的安装方式重新安装（npm 包或 GitHub 最新 `main` 二选一）：
 
 ```text
 plugin_manager remove_bundle target=dsh-file-share
+# 从 npm 重装（推荐）
+plugin_manager install_bundle target=dsh-file-share
+# 或从 GitHub 最新 main 重装
 plugin_manager install_bundle target=github:mwk719/dsh-file-share
 ```
 
-也可以直接在 **设置 → 插件** 中移除本插件后重新添加 `github:mwk719/dsh-file-share`，然后刷新 DSH 页面。本插件不保存单独的配置或用户数据；重装不会改动剪贴板内容和你的聊天/联系人。
+也可以直接在 **设置 → 插件** 中移除本插件后重新添加 `dsh-file-share` 或 `github:mwk719/dsh-file-share`，然后刷新 DSH 页面。本插件不保存单独的配置或用户数据；重装不会改动剪贴板内容和你的聊天/联系人。
 
 卸载（不再使用时）：
 
