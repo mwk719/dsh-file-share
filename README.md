@@ -4,7 +4,7 @@
 
 - 不上传文件，不调用外部网络服务，不读取聊天内容。
 - 不自动选择联系人、不自动输入、不自动发送消息。
-- 仅支持 Windows 桌面版 DSH，版本 **0.1.8**，MIT License。
+- 仅支持 Windows 桌面版 DSH，版本 **0.1.9**，MIT License。
 
 仓库地址：<https://github.com/mwk719/dsh-file-share>
 
@@ -63,7 +63,7 @@ plugin_manager install_bundle target=github:mwk719/dsh-file-share
 ```powershell
 # 健康探针（端口以当前 DSH Desktop 实际监听为准）
 Invoke-RestMethod http://127.0.0.1:<port>/api/dsh-file-share/health
-# 期望：{ ok: true, revision: "0.1.8-usage-intro", nativeRevision: "0.1.8-usage-intro" }
+# 期望：{ ok: true, revision: "0.1.9-trusted-publish", nativeRevision: "0.1.9-trusted-publish" }
 ```
 
 在 DSH 的文件卡片上打开更多菜单（右键或「…」），应看到新增的 **「分享」** / **Share**；点击后出现包含微信、飞书、钉钉的分享面板。若没有出现，先刷新页面；确认 Host 已载入新插件。
@@ -167,6 +167,12 @@ node --check lib/client.js
 维护提示：`lib/wechat-tray-reveal.ps1` 必须保存为 **UTF-8 with BOM**，供 Windows PowerShell 5.1 正确解析；同时它的微信名称比较已经使用 C# Unicode 转义（`\u5FAE\u4FE1`），不依赖源文件编码。修改该脚本后请确认文件前三个字节为 `EF BB BF`，并运行相关回归测试；缺失 BOM 会导致 PowerShell 5.1 无法识别托盘图标文本，从而误报“请手动打开微信”。
 
 本地加载后可以请求健康探针；没有 Cookie 访问 `/channels` 或 `/share` 应返回 `401`。分享面板、菜单文案与托盘/守卫逻辑的详细手测因操作系统和客户端版本而异，建议在独立的非工作账号中先验证“窗口是否正常恢复、是否可交互”，再实际分享文件。插件不会在后台自动运行，也不会自动发送任何消息。
+
+## 自动发布（维护者）
+
+发布由 GitHub Actions workflow [`.github/workflows/publish.yml`](.github/workflows/publish.yml) 完成：推送与 `package.json` 版本一致的 tag（如 `v0.1.9`）触发，也可在 Actions 页面手动 `workflow_dispatch`。tag 触发时会校验 tag 与 `package.json` 版本一致。
+
+workflow 使用 **npm Trusted Publishing（GitHub Actions OIDC）**：`permissions` 仅 `contents: read` 与 `id-token: write`，不保存或引用 `NPM_TOKEN`；在 Ubuntu runner 上用 Node 24、npm ≥ 11.5.1 执行 `npm publish --access public --provenance`，为发布的 npm 包生成 provenance/attestation。发布前需在 npm 包设置中把 Trusted Publisher 指向本仓库与 `publish.yml`，并允许 npm publish。
 
 ## 许可证
 
