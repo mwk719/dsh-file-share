@@ -1,5 +1,5 @@
-# dsh-file-share：在 desktop profile 中插入本地文件分享插件。
+# @mwk719/dsh-file-share：在 desktop profile 中插入本地文件分享插件（行 id/入口仍为 dsh-file-share）。
 # 只新增自己的行，不改动任何已有插件条目或配置。
 - insert:
     - id: dsh-file-share
-      name: 'dsh-file-share'
+      name: '@mwk719/dsh-file-share'

@@ -1,4 +1,4 @@
-# 文件分享 · dsh-file-share
+# 文件分享 · @mwk719/dsh-file-share
 
 为 **DeepSeek Harness（DSH）桌面版** 的文件卡片增加一个 **「分享」**（英文界面 **Share**）菜单。选中本地文件后，可以把文件放入系统剪贴板，并安全地恢复微信、飞书或钉钉的主窗口；由你自己选择联系人、粘贴并手动发送。
 
@@ -24,18 +24,20 @@
 
 ### 方式一：npm 包（推荐）
 
-本插件的 npm 包名是 **`dsh-file-share`**（unscoped，与 bundle / 模块 id 一致）。
+本插件的 npm 包名是 **`@mwk719/dsh-file-share`**（public scoped 包，与 bundle 模块名 / client 模块加载器 id 一致）。
+
+> 旧的无作用域包 `dsh-file-share` 已弃用，请改用 `@mwk719/dsh-file-share`；旧包仅保留供历史查看，不再更新。
 
 在 DSH 打开 **设置 → 插件 → 添加插件**，输入包名：
 
 ```text
-dsh-file-share
+@mwk719/dsh-file-share
 ```
 
 或者使用 `plugin_manager` 工具从 npm 注册表安装：
 
 ```text
-plugin_manager install_bundle target=dsh-file-share
+plugin_manager install_bundle target=@mwk719/dsh-file-share
 ```
 
 确认安装后等待 Host 重载；如页面仍显示旧的插件，请刷新 DSH 页面（F5 / Ctrl+R）。如果 npm 上尚未同步到当前版本，可先使用下方的 GitHub 方式安装最新 `main`。
@@ -76,22 +78,29 @@ plugin_manager install_bundle target=link:<本机仓库绝对路径>
 
 ## 更新与卸载
 
-第三方插件不会自动覆盖更新。升级时先卸载旧包，再按上面的安装方式重新安装（npm 包或 GitHub 最新 `main` 二选一）：
+第三方插件不会自动覆盖更新。升级时先卸载旧包，再按上面的安装方式重新安装（npm scoped 包或 GitHub 最新 `main` 二选一）：
 
 ```text
-plugin_manager remove_bundle target=dsh-file-share
+plugin_manager remove_bundle target=@mwk719/dsh-file-share
 # 从 npm 重装（推荐）
-plugin_manager install_bundle target=dsh-file-share
+plugin_manager install_bundle target=@mwk719/dsh-file-share
 # 或从 GitHub 最新 main 重装
 plugin_manager install_bundle target=github:mwk719/dsh-file-share
 ```
 
-也可以直接在 **设置 → 插件** 中移除本插件后重新添加 `dsh-file-share` 或 `github:mwk719/dsh-file-share`，然后刷新 DSH 页面。本插件不保存单独的配置或用户数据；重装不会改动剪贴板内容和你的聊天/联系人。
+也可以直接在 **设置 → 插件** 中移除本插件后重新添加 `@mwk719/dsh-file-share` 或 `github:mwk719/dsh-file-share`，然后刷新 DSH 页面。本插件不保存单独的配置或用户数据；重装不会改动剪贴板内容和你的聊天/联系人。
+
+如果你之前安装的是已弃用的无作用域 `dsh-file-share`，请先移除旧 bundle，再切换到新 scoped 包：
+
+```text
+plugin_manager remove_bundle target=dsh-file-share
+plugin_manager install_bundle target=@mwk719/dsh-file-share
+```
 
 卸载（不再使用时）：
 
 ```text
-plugin_manager remove_bundle target=dsh-file-share
+plugin_manager remove_bundle target=@mwk719/dsh-file-share
 ```
 
 或在设置页的插件列表中移除。卸载后文件卡片菜单不再出现「分享 / Share」。
